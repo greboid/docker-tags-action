@@ -25,5 +25,8 @@ jobs:
       - uses: actions/toolkit/docker-login@master
         with:
           audience: u:1:ef78a5c7-9414-4bd5-a87c-5cb9646553bc
+          ghcr: ${{ secrets.GHCR_TOKEN }}
       - uses: actions/toolkit/docker-push@master
+        with:
+          ghcr: true
 
