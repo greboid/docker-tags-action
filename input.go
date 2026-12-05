@@ -32,8 +32,8 @@ func parseRegistriesInput(input string) []string {
 		return []string{input}
 	}
 	var output []string
-	inputSplit := strings.Split(input, ",")
-	for _, reg := range inputSplit {
+	inputSplit := strings.SplitSeq(input, ",")
+	for reg := range inputSplit {
 		reg = strings.TrimSpace(reg)
 		if reg != "" {
 			output = append(output, reg)

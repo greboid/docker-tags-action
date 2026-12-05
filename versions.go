@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"log"
+	"log/slog"
 	"strings"
 
 	"github.com/blang/semver/v4"
@@ -29,7 +29,7 @@ func refToVersion(ref string, sha string) string {
 	ref = strings.TrimPrefix(ref, "v")
 	version, err := semver.New(ref)
 	if err != nil {
-		fmt.Printf("Error: %s\n", err)
+		slog.Warn("Unable to parse version", "ref", ref, "error", err)
 		return "unknown"
 	}
 	return fmt.Sprintf("%d.%d.%d", version.Major, version.Minor, version.Patch)
@@ -44,7 +44,7 @@ func refToVersions(ref string, latestVersion *semver.Version) (versions []string
 	ref = strings.TrimPrefix(ref, "v")
 	version, err := semver.New(ref)
 	if err != nil {
-		fmt.Printf("Error: %s\n", err)
+		slog.Warn("Unable to parse version", "ref", ref, "error", err)
 		return
 	}
 	if latestVersion.Major == version.Major {
@@ -61,11 +61,11 @@ func getLatestVersion(versions []string) *semver.Version {
 	for index := range versions {
 		semVersion, err := semver.ParseTolerant(versions[index])
 		if err != nil {
-			log.Printf("Error parsing semver: %s", err)
+			slog.Debug("Ignoring non-semver tag", "tag", versions[index], "error", err)
 			continue
 		}
 		if len(semVersion.Pre) > 0 {
-			log.Printf("Ignoring pre-release")
+			slog.Debug("Ignoring pre-release", "version", versions[index])
 			continue
 		}
 		if semVersion.GT(latestVersion) {

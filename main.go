@@ -1,20 +1,22 @@
 package main
 
 import (
+	"flag"
 	"fmt"
-	"log"
+	"log/slog"
 	"os"
 	"strings"
 
 	"github.com/blang/semver/v4"
+	"github.com/csmith/slogflags"
 )
 
 const defaultSeparator = ","
 
 func main() {
-	fmt.Printf("Repository: '%s'\n", os.Getenv("GITHUB_REPOSITORY"))
-	fmt.Printf("Ref: '%s'\n", os.Getenv("GITHUB_REF"))
-	fmt.Printf("SHA: '%s'\n", os.Getenv("GITHUB_SHA"))
+	flag.Parse()
+	slogflags.Logger(slogflags.WithSetDefault(true))
+	slog.Info("Starting", "repository", os.Getenv("GITHUB_REPOSITORY"), "ref", os.Getenv("GITHUB_REF"), "sha", os.Getenv("GITHUB_SHA"))
 
 	if os.Getenv("INPUT_TOKEN") == "" {
 		fmt.Printf("::error ::Input token is required.")
@@ -43,7 +45,7 @@ func main() {
 	)
 	err = AppendToOutputFile(output)
 	if err != nil {
-		log.Printf("Unable to save to file: %s", err)
+		slog.Error("Unable to save to file", "error", err)
 		fmt.Printf("::error ::Unable to save to file")
 		return
 	}
@@ -67,7 +69,7 @@ func AppendToOutputFile(output map[string]string) error {
 	if outFile != "" {
 		f, err := os.OpenFile(outFile, os.O_APPEND|os.O_WRONLY, 0644)
 		if err != nil {
-			log.Printf("Unable to open output file: %s", err)
+			slog.Error("Unable to open output file", "error", err)
 			return err
 		}
 		content := strings.Builder{}
