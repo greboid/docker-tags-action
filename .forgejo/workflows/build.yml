@@ -1,4 +1,4 @@
-name: build
+name: Test and Build
 
 enable-openid-connect: true
 
@@ -29,4 +29,3 @@ jobs:
       - uses: actions/toolkit/docker-push@master
         with:
           ghcr: true
-
