@@ -5,7 +5,7 @@ go 1.26.0
 require (
 	github.com/blang/semver/v4 v4.0.0
 	github.com/csmith/slogflags v1.2.0
-	github.com/google/go-github/v42 v42.0.0
+	github.com/google/go-github/v46 v46.0.0
 	golang.org/x/oauth2 v0.38.0
 )
 
