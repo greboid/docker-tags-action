@@ -3,15 +3,14 @@ package main
 import (
 	"context"
 
-	"github.com/google/go-github/v66/github"
-	"golang.org/x/oauth2"
+	"github.com/google/go-github/v94/github"
 )
 
 func getGitTags(owner, repo string, token string) ([]string, error) {
-	client := github.NewClient(oauth2.NewClient(context.Background(),
-		oauth2.StaticTokenSource(
-			&oauth2.Token{AccessToken: token},
-		)))
+	client, err := github.NewClient(github.WithAuthToken(token))
+	if err != nil {
+		return []string{}, err
+	}
 	opt := &github.ListOptions{
 		PerPage: 10,
 	}
